@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Itinerary Planner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-plane"></i>
+                <span>Travel Planner</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                        <i class="fas fa-home"></i> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#trips" class="nav-link" data-section="trips">
+                        <i class="fas fa-map-marked-alt"></i> My Trips
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#destinations" class="nav-link" data-section="destinations">
+                        <i class="fas fa-globe"></i> Destinations
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#users" class="nav-link" data-section="users">
+                        <i class="fas fa-users"></i> Users
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#bookings" class="nav-link" data-section="bookings">
+                        <i class="fas fa-calendar-check"></i> Bookings
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#activities" class="nav-link" data-section="activities">
+                        <i class="fas fa-route"></i> Route Planner
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#reviews" class="nav-link" data-section="reviews">
+                        <i class="fas fa-star"></i> Reviews
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#payments" class="nav-link" data-section="payments">
+                        <i class="fas fa-credit-card"></i> Payments
+                    </a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <section id="dashboard" class="content-section active">
+            <div class="section-header">
+                <h1><i class="fas fa-chart-line"></i> Dashboard</h1>
+                <p>Welcome to your Travel Itinerary Planner</p>
+            </div>
+            
+            <div class="ai-tools-section">
+                <h2><i class="fas fa-robot"></i> AI Planning Tools</h2>
+                <div class="ai-tools-grid">
+                    <div class="ai-tool-card" onclick="showAIGeneratorForm()">
+                        <div class="ai-tool-icon itinerary-icon"><i class="fas fa-magic"></i></div>
+                        <h3>AI Itinerary Generator</h3>
+                        <p>Automatically create detailed, day-by-day travel plans.</p>
+                    </div>
+                    <div class="ai-tool-card" onclick="showBudgetPredictorForm()">
+                        <div class="ai-tool-icon budget-icon"><i class="fas fa-wallet"></i></div>
+                        <h3>AI Budget Predictor</h3>
+                        <p>Get a realistic cost estimate and breakdown for your next trip.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-users">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-trips">0</h3>
+                        <p>Total Trips</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-destinations">0</h3>
+                        <p>Destinations</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="total-bookings">0</h3>
+                        <p>Bookings</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h2>Recent Activity</h2>
+                <div class="activity-list" id="recent-activity-list">
+                    </div>
+            </div>
+        </section>
+
+        <section id="trips" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-map-marked-alt"></i> My Trips</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary btn-success" type="button" onclick="showAIGeneratorForm()">
+                        <i class="fas fa-robot"></i> AI Itinerary Generator
+                    </button>
+                    <button class="btn btn-primary" onclick="showTripForm()">
+                        <i class="fas fa-plus"></i> Add New Trip
+                    </button>
+                </div>
+            </div>
+            
+            <div class="trips-grid" id="trips-grid">
+                </div>
+        </section>
+
+        <section id="destinations" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-globe"></i> Destinations</h1>
+                <button class="btn btn-primary" onclick="showDestinationForm()">
+                    <i class="fas fa-plus"></i> Add Destination
+                </button>
+            </div>
+            
+            <div class="destinations-grid" id="destinations-grid">
+                </div>
+        </section>
+
+        <section id="users" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-users"></i> Users</h1>
+                <button class="btn btn-primary" onclick="showUserForm()">
+                    <i class="fas fa-plus"></i> Add User
+                </button>
+            </div>
+            
+            <div class="users-table-container">
+                <table class="data-table" id="users-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="users-table-body">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="bookings" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-calendar-check"></i> Bookings</h1>
+                <button class="btn btn-primary" onclick="showBookingForm()">
+                    <i class="fas fa-plus"></i> Add Booking
+                </button>
+            </div>
+            
+            <div class="bookings-grid" id="bookings-grid">
+                </div>
+        </section>
+
+        <section id="activities" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-route"></i> Route Planner</h1>
+            </div>
+            
+            <div class="map-controls-panel">
+                <h3 style="font-size: 1.2rem; margin-bottom: 10px; color: #333;"><i class="fas fa-map-signs" style="color: #667eea;"></i> Find the Best Route</h3>
+                <form id="route-finder-form">
+                    <div class="form-group">
+                        <input type="text" id="departure-location" class="form-control" placeholder="Enter departure location..." required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" id="destination-location" class="form-control" placeholder="Enter destination location..." required>
+                    </div>
+                    <button class="btn btn-primary" id="find-route-button" type="submit">
+                        <i class="fas fa-search-location"></i> Find Route
+                    </button>
+                </form>
+            </div>
+            
+            <div id="map-container"></div>
+            <div id="route-info-container" class="route-info-container"></div>
+
+        </section>
+
+
+        <section id="reviews" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-star"></i> Reviews</h1>
+                <button class="btn btn-primary" onclick="showReviewForm()">
+                    <i class="fas fa-plus"></i> Add Review
+                </button>
+            </div>
+            
+            <div class="reviews-grid" id="reviews-grid">
+                </div>
+        </section>
+
+        <section id="payments" class="content-section">
+            <div class="section-header">
+                <h1><i class="fas fa-credit-card"></i> Payments</h1>
+                <button class="btn btn-primary" onclick="showPaymentForm()">
+                    <i class="fas fa-plus"></i> Add Payment
+                </button>
+            </div>
+            
+            <div class="payments-grid" id="payments-grid">
+                </div>
+        </section>
+    </main>
+
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Add New Item</h2>
+                <span class="close" onclick="closeModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="modal-form">
+                    </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <div id="chatbot-container" class="chatbot-container">
+        <div class="chatbot-header">
+            <h3><i class="fas fa-robot"></i> Travel Assistant</h3>
+            <button id="close-chatbot" class="chatbot-close-btn">&times;</button>
+        </div>
+        <div id="chatbot-body" class="chatbot-body">
+            <div class="chatbot-message ai">
+                <p>Hello! How can I help you plan your next adventure today?</p>
+            </div>
+            </div>
+        <form id="chatbot-form" class="chatbot-input-form">
+            <input type="text" id="chatbot-input" placeholder="Ask about destinations, tips, etc..." autocomplete="off" required>
+            <button type="submit" id="chatbot-send-btn">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+        </form>
+    </div>
+    <button id="chatbot-toggle-btn" class="chatbot-toggle-btn">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    
+    <script src="forms.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
+
